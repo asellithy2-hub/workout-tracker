@@ -1,5 +1,4 @@
-import { days, focusBlocks, nutrition, progress, redFlags, sleep, steps, weeks } from './data.js';
-import { figs } from './figs.js';
+import { days, nutrition, progress, redFlags, sleep, steps, weeks } from './data.js';
 
 const CFG = window.WT_CONFIG;
 const KEY_ENTRIES = 'wt.entries.v1';
@@ -329,12 +328,10 @@ function ring(pct) {
 function moveHtml(move, mark, open) {
   const cls = mark === 'done' ? ' done' : mark === 'skip' ? ' skip' : '';
   const icon = mark === 'done' ? '✓' : mark === 'skip' ? '—' : '';
-  const fig = figs[move.id] ? `<div class="fig">${figs[move.id]}<div class="fig-cap"><span>البداية</span><span>النهاية</span></div></div>` : '';
   const body = open ? `<div class="move-body">
-      ${fig}
-      <ol class="steps">${move.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+      <ol class="steps">${move.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
       ${move.tip ? `<p class="tip">${esc(move.tip)}</p>` : ''}
-      ${move.demo ? `<p class="demo"><a href="${move.demo.href}" target="_blank" rel="noopener">${esc(move.demo.label)} ↗</a></p>` : ''}
+      <p class="vidsrc">الفيديو: ${esc(move.video.src)} · ${esc(move.video.title)}</p>
       <div class="marks">
         <button class="mbtn ${mark === 'done' ? 'on-done' : ''}" data-act="mark" data-move="${move.id}" data-val="done">عملته</button>
         <button class="mbtn ${mark === 'skip' ? 'on-skip' : ''}" data-act="mark" data-move="${move.id}" data-val="skip">ماعدتهوش</button>
@@ -342,11 +339,16 @@ function moveHtml(move, mark, open) {
       <div class="marks"><button class="mbtn" data-act="rest">راحة ٦٠ ثانية</button></div>
     </div>` : '';
   return `<div class="move${cls}">
-    <button class="move-head" data-act="toggle" data-move="${move.id}" aria-expanded="${open}">
-      <span class="move-state">${icon}</span>
-      <span class="move-name">${esc(move.name)}</span>
-      <span class="move-val">${esc(move.value)}</span>
-    </button>${body}</div>`;
+    <div class="move-row">
+      <button class="move-head" data-act="toggle" data-move="${move.id}" aria-expanded="${open}">
+        <span class="move-state">${icon}</span>
+        <span class="move-name">${esc(move.name)}</span>
+        <span class="move-val">${esc(move.value)}</span>
+      </button>
+      <button class="playbtn" data-act="video" data-move="${move.id}" aria-label="شوف الحركة">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg> شوف الحركة
+      </button>
+    </div>${body}</div>`;
 }
 
 function viewToday() {
@@ -493,12 +495,16 @@ function viewPlan() {
        <p>لو نهارك مش منظم، أهم حاجة إنك تتمرن في نفس الميعاد كل مرة. الجسم بيتعوّد على الميعاد، والنوم بيظبط معاه.</p>`)}
 
     ${acc('sessions', 'الجلسات الثلاث + الروتين اليومي', sessionCards, '٤')}
-    ${acc('focus', 'أربع مجموعات على اللي يهمك',
-      `<p>الجلسات هي الأساس. المجموعات دي بتزيد شغل على المناطق اللي بتهمك، وبتتضاف جوه الجلسات مش لوحدها: خد ٣ حركات منها في آخر الجلسة اللي تناسبها، والحركات المعلّمة بـ «يوميًا» اعمله في الروتين اليومي.</p>
-       <p>التمارين دي بتقوّي وبتشد وبتظبّط القوام، واللي بينزّل الدهون من الكرش والصدر والجوانب هو الأكل والمشي.</p>
-       ${focusBlocks.map((b) => `<div style="margin-top:12px"><h4 style="font-size:13.5px;font-weight:800;margin-bottom:4px">${esc(b.label)} · ${esc(b.title)}</h4>
-         <p style="font-size:12.5px;color:#b9c8da">${esc(b.note)}</p><p style="font-size:12.5px;color:#b9c8da;margin-top:6px">${esc(b.when)}</p>
-         ${kvRows(b.moves.map((m) => [m.name, m.detail + ' — ' + m.value]))}</div>`).join('')}`)}
+    ${acc('focus', 'إزاي الحركات دي بتغطي جسمك',
+      `<p>البرنامج اتقلّل لـ ٩ حركات أساسية بس، كل واحدة ليها فيديو موثوق بيتوضّح الحركة صح. مفيش حركة من غير فيديو.</p>
+       ${kvRows([
+         ['دفع', 'دفع من الحيطة — صدر وكتف وترايسبس.'],
+         ['رجلين', 'سكوات، وقعود وقيام من الكرسي — فخذ ومؤخرة وركب.'],
+         ['ضهر ومؤخرة', 'جسر المؤخرة، وذراع ورجل معاكسين — أسفل الضهر والوسط.'],
+         ['وسط/كور', 'بلانك على الرُكب — شد الوسط وحماية الضهر.'],
+         ['قوام وكتاف', 'ملاك على الحيطة، وتمدد الصدر، وسحب الرقبة — تقوّس الكتاف والرقبة من القعدة الطويلة.']
+       ])}
+       <p>اللي بينزّل الدهون من الكرش والصدر والجوانب هو الأكل والمشي، والحركات دي بتبني العضلة وبتظبّط القوام.</p>`)}
 
     ${acc('weeks', 'الأسبوع بأسبوع', kvRows(weeks.map((w) => [w.name, w.detail + ' — ' + w.value])))}
     ${acc('food', 'الأكل: من غير حرمان ومن غير دايت قاسي',
@@ -515,10 +521,17 @@ function viewPlan() {
     ${acc('chest', 'كلمة أمانة: دهون الصدر',
       `<p>دهون الصدر بتقل مع نزول الدهون من الجسم كله، والتمارين بتشد شكل الصدر مش بتنزّل دهون من مكانه. لو فيه كتلة صلبة، أو ألم، أو كبر واضح في ناحية واحدة، اعرض نفسك على دكتور. في حالات كتير بتكون حالة اسمها التثدي الرجالي وليها علاج.</p>`)}
 
-    ${acc('sources', 'مصادر وفيديوهات',
-      `<p>كل تمرين في التطبيق جنبه رسم للبداية والنهاية وخطوات مكتوبة. والتمارين اللي جنبها «فيديو NHS» ليها فيديو في صفحة NHS الرسمية.</p>
-       <p><a href="https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/" target="_blank" rel="noopener">فيديوهات تمارين القوة من NHS ↗</a></p>
-       <p><a href="https://www.nhs.uk/live-well/exercise/strength-exercises/" target="_blank" rel="noopener">تمارين القوة بخطوات وصور من NHS ↗</a></p>
+    ${acc('sources', 'مصادر الفيديوهات',
+      `<p>كل حركة في التطبيق ليها فيديو من جهة موثوقة، واتأكدنا إنه بيوضّح نفس الحركة:</p>
+       ${ul([
+         'NHS — standing press-up.',
+         'NHS Ayrshire & Arran — sit to stand.',
+         'Nuffield Health — squat، hip bridge، plank.',
+         'Hinge Health — bird dog.',
+         'Harris Health System — wall angels.',
+         'Potomac Valley Orthopaedic — chin tuck.',
+         'Physical Therapy HEP — doorway chest stretch.'
+       ])}
        <p>الخطة دي معلومات عامة، مش تشخيص ولا علاج لحالة معينة. لو ألم ضهرك قوي أو مستمر أكتر من أسبوعين أو بيمنعك من الحركة، ابدأ بزيارة دكتور أو أخصائي علاج طبيعي.</p>`)}
   </section>`;
 }
@@ -574,6 +587,21 @@ function exportCSV() {
   toast('اتحمّل ملف CSV');
 }
 
+function openVideo(moveId) {
+  const day = sessionById(state.session);
+  const move = day.moves.find((m) => m.id === moveId) || days.flatMap((d) => d.moves).find((m) => m.id === moveId);
+  if (!move || !move.video) return;
+  const v = move.video;
+  const sheet = $('#sheet');
+  sheet.hidden = false;
+  sheet.innerHTML = `<div class="sheet-in video-sheet">
+    <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1" title="${esc(v.title)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <h3>${esc(move.name)}</h3>
+    <p class="vidsrc">${esc(v.src)} · ${esc(v.title)}</p>
+    <button class="btn ghost" data-act="close-sheet">قفل الفيديو</button>
+  </div>`;
+}
+
 function openSheet() {
   const sheet = $('#sheet');
   sheet.hidden = false;
@@ -615,6 +643,7 @@ function bindEvents() {
     }
     else if (act === 'acc') { state.planOpen[el.dataset.id] = !state.planOpen[el.dataset.id]; render(); }
     else if (act === 'open-session') { state.session = el.dataset.id; state.tab = 'today'; save(KEY_TAB, 'today'); render(); window.scrollTo({ top: 0 }); }
+    else if (act === 'video') { openVideo(el.dataset.move); }
     else if (act === 'export') { openSheet(); }
     else if (act === 'exp-json') { exportJSON(); }
     else if (act === 'exp-csv') { exportCSV(); }

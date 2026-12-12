@@ -175,3 +175,13 @@ svg{display:block}
   .timerbar{position:sticky;bottom:12px;border:1px solid var(--line);border-radius:14px;margin:0 auto 12px;max-width:692px}
   .toast{bottom:24px}
 }
+
+/* ---------- video ---------- */
+.move-row{display:flex;align-items:center;gap:8px}
+.move-row .move-head{flex:1;min-width:0}
+.playbtn{flex:none;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(34,197,94,.45);background:var(--acc-soft);color:#a7f3c4;font-size:12px;font-weight:700;border-radius:999px;padding:7px 11px;white-space:nowrap}
+.playbtn:active{background:rgba(34,197,94,.25)}
+.vidsrc{font-size:11.5px;color:var(--dim);margin:2px 0 10px;line-height:1.6}
+.video-sheet{max-width:560px}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;margin-bottom:12px}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
