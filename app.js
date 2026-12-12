@@ -1,4 +1,4 @@
-import { days, nutrition, progress, redFlags, sleep, steps, weeks } from './data.js';
+import { days, nutrition, progress, redFlags, sleep, steps, weeks } from './data.js?v=3';
 
 const CFG = window.WT_CONFIG;
 const KEY_ENTRIES = 'wt.entries.v1';
