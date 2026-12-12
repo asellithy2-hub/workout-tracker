@@ -1,4 +1,4 @@
-const CACHE = 'wt-v2';
+const CACHE = 'wt-v3';
 const SHELL = ['./', './index.html', './style.css', './app.js', './data.js', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -23,8 +23,20 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
+  // same-origin app files: always try the network first, fall back to the cache offline
+  if (url.origin === location.origin) {
+    e.respondWith(
+      fetch(e.request).then((res) => {
+        if (res.ok) { const cp = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, cp)); }
+        return res;
+      }).catch(() => caches.match(e.request).then((hit) => hit || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  // CDN libs and fonts: cache first
   e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
-    if (res.ok && (url.origin === location.origin || url.hostname.includes('gstatic') || url.hostname.includes('googleapis'))) {
+    if (res.ok && (url.hostname.includes('gstatic') || url.hostname.includes('googleapis'))) {
       const cp = res.clone();
       caches.open(CACHE).then((c) => c.put(e.request, cp));
     }
