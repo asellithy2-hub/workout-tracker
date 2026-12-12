@@ -40,7 +40,7 @@ const door = L(46, 8, 46, 108, C.prop, 2.6) + L(46, 8, 30, 8, C.prop, 2.2);
 
 function fig(start, end, props = G, propsEnd = null) {
   return `<svg viewBox="0 0 132 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
-<g>${props}${pose(start)}</g><g transform="translate(72,0)">${propsEnd || props}${pose(end)}</g></svg>`;
+<g>${propsEnd || props}${pose(end)}</g><g transform="translate(72,0)">${props}${pose(start)}</g></svg>`;
 }
 
 const walking = (front) => ({
